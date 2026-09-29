@@ -91,7 +91,7 @@ so everyone is served the same HTML.
 			{{ innards }}
 		</div>
 	{% else %}
-		{% embed '_partials/container.twig' %}
+		{% embed '_partials/container.twig' with { attrs: { id: blockSlug ?? null } } %}
 			{% block content %}
 				{{ innards }}
 			{% endblock %}

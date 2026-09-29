@@ -42,28 +42,20 @@ Examples:
 
 {# set block background colours here. If you add/modify these, be sure to edit the
 consecutive section collapser functionality at the top of project.scss. #}
-{% if block is defined and block['sectionBG'] is defined or sectionBG is defined %}
-	{% set sectionBG = sectionBG ?? block.sectionBG.value ?? block.sectionBG %}
-	{% switch sectionBG %}
-		{% case 'transparent' %}
-			{% set classes = classes|merge(['bg-transparent']) %}
-		{% case 'white' %}
-			{% set classes = classes|merge(['bg-white']) %}
-		{% case 'silver' %}
-			{% set classes = classes|merge(['bg-gray-100']) %}
-		{% case 'brand' %}
-			{% set classes = classes|merge(['bg-brand text-dark']) %}
-		{% case 'dark' %}
-			{% set classes = classes|merge(['bg-dark text-white']) %}
-		{% default %}
-			{% set classes = classes|merge(['bg-white']) %}
-	{% endswitch %}
-{% else %}
-	{# we're defaulting to bg-white so that we can reliably collapse v-padding
-	between consecutive sections of the same colour. (i.e. with .bg-white + .bg-white.
-	So be sure to include the bg-white class even if it seems redundant #}
-	{% set classes = classes|merge(['bg-white']) %}
-{% endif %}
+{% switch sectionBG ?? null %}
+	{% case 'transparent' %}
+		{% set classes = classes|merge(['bg-transparent']) %}
+	{% case 'silver' %}
+		{% set classes = classes|merge(['bg-gray-100']) %}
+	{% case 'brand' %}
+		{% set classes = classes|merge(['bg-brand text-dark']) %}
+	{% case 'dark' %}
+		{% set classes = classes|merge(['bg-dark text-white']) %}
+	{% default %}
+		{# default to bg-white (rather than no class) so that consecutive white sections
+		reliably collapse their v-padding via .bg-white + .bg-white #}
+		{% set classes = classes|merge(['bg-white']) %}
+{% endswitch %}
 
 {# Vertical padding variants #}
 {% if 'full-y' not in variants %}

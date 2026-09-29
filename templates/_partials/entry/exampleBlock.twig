@@ -10,4 +10,6 @@ If #1 and #2 are likely to be very different from each other, you might consider
 
 Be sure to conditionally show/hide fields in Craft that are only relevant to one or more of the use cases - typically using the "`field`... is one of ... bodybuilder" condition. Beware that widget entries should not choose their own background colours - that is delegated to the bodybuilder block.
 
+Body builder renders (#1 and #3) receive `pageEntry`, `blockSlug` and `sectionBG` variables; CKEditor embeds (#2) get none of them, so guard with `??`. Pass `attrs: { id: blockSlug ?? null }` to the container for in-page anchors; the container picks up `sectionBG` by itself.
+
 #}

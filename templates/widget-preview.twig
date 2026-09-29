@@ -25,18 +25,11 @@ WIDGET PREVIEW PAGE
 				{% endblock %}
 			{% endembed %}
 
-			{# Overwrite the `block` object with the widget entry, but also inject the widget block's section layout fields, as they should be changeable according to the context of their neighbouring blocks. #}
-			{% set block = entry|merge({
-				sectionBG: { value: block.sectionBG.value }
-			}) %}
-
-			{% include [
-				'_blocks/' ~ entry.type.handle,
-				'_widgets/' ~ entry.type.handle
-			] ignore missing with {
-				block: entry,
-				blockSlug: entry.slug
-			} %}
+			{# preview with the background of the first widget block using it #}
+			{{ entry.render({
+				blockSlug: entry.slug,
+				sectionBG: block.sectionBG.value ?? null,
+			}) }}
 
 		{% endif %}
 	{% else %}
@@ -47,13 +40,7 @@ WIDGET PREVIEW PAGE
 			{% endblock %}
 		{% endembed %}
 
-		{% include [
-			'_blocks/' ~ entry.type.handle,
-			'_widgets/' ~ entry.type.handle
-		] ignore missing with {
-			block: entry,
-			blockSlug: entry.slug
-		} %}
+		{{ entry.render({ blockSlug: entry.slug }) }}
 	{% endif %}
 
 {% endblock %}

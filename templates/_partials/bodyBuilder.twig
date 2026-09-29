@@ -21,8 +21,9 @@ on nested images.
 
 		{# Use Craft's auto-rendering to pluck a template out of _partials/entry/{entryTypeHandle}.twig #}
 		{{ block.render({
-			entry: block,
-			pageEntry: entry
+			pageEntry: entry,
+			blockSlug: blockSlug,
+			sectionBG: block.sectionBG.value ?? null,
 		}) }}
 	{% endfor %}
 {% endif %}

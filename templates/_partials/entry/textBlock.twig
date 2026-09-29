@@ -1,4 +1,4 @@
-{% embed '_partials/container.twig' %}
+{% embed '_partials/container.twig' with { attrs: { id: blockSlug ?? null } } %}
 	{% block content %}
 		{% if entry.body|length %}
 			<div class="default-links">
