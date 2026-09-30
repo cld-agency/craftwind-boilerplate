@@ -55,6 +55,9 @@ return [
 		// and a bit redundant given how careful we usually are...
 		'backupOnUpdate' => false,
 
+		// need this for the SQL files to be importable on DO's Managed DB service.
+		'backupCommand' => fn($command) => $command->addArg('--set-gtid-purged=OFF'),
+
 		// disable GraphQL endpoint to better protect against potential security risks.
 		// also removes the item from the Craft CP sidebar, so that's good.
 		'enableGql' => false,
