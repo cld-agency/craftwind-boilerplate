@@ -17,7 +17,7 @@ on nested images.
 	{% for block in blocks %}
 
 		{# set a slug for use as id attribute for in-page anchor linking #}
-		{% set blockSlug = block.slug starts with '__temp' ? ('block-' ~ block.id) : block.slug %}
+		{% set blockSlug = block.slug and not (block.slug starts with '__temp') ? block.slug : 'block-' ~ block.id %}
 
 		{# Use Craft's auto-rendering to pluck a template out of _partials/entry/{entryTypeHandle}.twig #}
 		{{ block.render({
