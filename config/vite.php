@@ -23,7 +23,7 @@ return [
 	/**
 	 * The browser-facing URL for the Vite dev server.
 	 */
-	'devServerPublic' => (!empty(App::env('VITE_SSL_KEY')) ? 'https://' : 'http://') .
+	'devServerPublic' => (App::env('VITE_SCHEME') ?: (!empty(App::env('VITE_SSL_KEY')) ? 'https' : 'http')) . '://' .
 		App::env('VITE_HOST') . ':' . (App::env('VITE_PORT') ?: '3000'),
 
 	/**

@@ -11,3 +11,5 @@ config/license.key
 public_html/cpresources/*
 /vendor
 .claude/settings.local.json
+# DDEV regenerates this on every start
+/.ddev/.env.web

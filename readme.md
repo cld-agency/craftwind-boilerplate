@@ -31,6 +31,14 @@ javascript:/*_DRAG_ME_INTO_YOUR_BOOKMARK_BAR_*/(function(){window.javascriptgrid
 To use this Craft boilerplate:
 -----------
 
+Start each site straight from GitHub, in the folder that should hold it (the folder name becomes the site name):
+
+```
+git clone --depth 1 https://github.com/cld-agency/craftwind-boilerplate.git my-site && my-site/new-site.sh
+```
+
+`new-site.sh` strips the boilerplate's history, names the DDEV project and npm package `my-site`, commits once to `master`, and leaves `dev` checked out, then deletes itself. Afterwards, add the site's own remote (its `/gitserver/<alias>.git` on the droplet).
+
 1. Be sure that your CLI is running at least PHP 8.3, then run `composer install`
 1. Create a new local blank database and local virtual host and wire them up
 1. Update your control panel trigger word in `config/general.php` to something unique
@@ -38,7 +46,6 @@ To use this Craft boilerplate:
 1. Run `php craft setup/app-id && php craft setup/security-key` to recreate a new app ID and security key (copy these values to the remote env files manually later)
 1. Install Craft by visiting the control panel and following the on-screen instructions. Keep the site name as `$PRIMARY_SITE_URL` so it will pull from .env
 1. Run `php craft update all` to upgrade Craft and plugins to their latest point-releases.
-1. Update `package.json` with project name
 1. `cd buildchain && nvm use && npm install`
 1. `npm run all` to start work at http://$PRIMARY_SITE_URL.test
 1. Add a new entry in the home pages section.
@@ -61,6 +68,28 @@ Node version
 ---------------
 
 If you're working with multiple developers you should have `nvm` installed locally and run `nvm use` prior to starting the build process. This automatically reads the `.nvmrc` file and uses the project's version of Node, which in turn avoids some unpleasant issues that can crop up if different developers are running different versions of Node.
+
+Running locally with DDEV
+---------------
+
+An alternative to MAMP that needs no local PHP, MySQL or Node. PHP and MySQL versions in `.ddev/config.yaml` match production (PHP 8.5, MySQL 8.4), so bump them when production moves. One-off setup:
+
+1. Download OrbStack from [orbstack.dev](https://orbstack.dev), drag it to Applications, open it and choose Docker.
+1. In Terminal, run the line below and enter your Mac password when asked. It installs DDEV and trusts its local HTTPS certificates. Run it again later to update DDEV.
+
+```
+curl -fsSL https://ddev.com/install.sh | bash
+```
+
+If you use Homebrew, `brew install orbstack ddev/ddev/ddev` then `mkcert -install` does the same.
+
+After that, from the project root, run `ddev start`. The first start writes a DDEV-ready `.env` and runs `composer install`. Every start also launches Vite and the build watcher (the equivalent of `npm run all`). DDEV supplies the database credentials and `PRIMARY_SITE_URL` itself, so keep them out of `.env`, because `bootstrap.php` lets `.env` override them.
+
+- **New site:** create it with `new-site.sh` (see "To use this Craft boilerplate" above), then run `ddev craft install`.
+- **Existing site:** `ddev import-db --file=dump.sql.gz`. Set `$media_origin` in `.ddev/nginx/media-proxy.conf` to the live site's URL and `ddev restart`. Uploads missing locally are then fetched from live and saved into `public_html/media`. New transform sizes only generate once their original has been fetched.
+- `ddev describe` lists the URLs. If MAMP holds ports 80/443, DDEV uses other ports.
+- `ddev logs -s web -f` shows Vite and build output. `ddev mailpit` shows caught mail. Run Craft and Composer as `ddev craft …` and `ddev composer …`.
+- Don't run MAMP and DDEV from the same checkout. `node_modules` installed inside DDEV holds Linux binaries.
 
 --------------------------------------------------
 

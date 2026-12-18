@@ -10,8 +10,9 @@ export default defineConfig(({ command, mode }) => {
 	const previewHost = env.VITE_HOST || 'localhost';
 
 	// Kept in lockstep with `devServerPublic` in config/vite.php, which builds the
-	// same string from the same .env vars.
-	const scheme = env.VITE_SSL_KEY ? 'https' : 'http';
+	// same string from the same .env vars. VITE_SCHEME covers a proxy terminating
+	// TLS in front of a plain-http Vite (DDEV's router).
+	const scheme = env.VITE_SCHEME || (env.VITE_SSL_KEY ? 'https' : 'http');
 	const devServerPort = env.VITE_PORT ?? 3000;
 	const devServerOrigin = `${scheme}://${previewHost}:${devServerPort}`;
 
